@@ -6,9 +6,8 @@ export default function FormValidation(){
     const Message=useRef()
     const AcceptAllCondition=useRef()
 
-    const [isFormSent,setIsFormSent]=useState(false)
+    const [isFormSent, setIsFormSent]=useState(false)
 
-    const [errors,setErrors]=useState([])
 
     const resetForm=()=>{
         name.current.value=""
@@ -23,52 +22,38 @@ export default function FormValidation(){
         const MessageValue=Message.current.value
         const AcceptAllConditionValue=AcceptAllCondition.current.checked 
 
-        if (nameValue.trim()===""){
-            setErrors(prevState=>{
-                return [...prevState,{field:'name',message:'field required'}]
-            })
-        }
-        if (emailValue.trim()===""){
-            setErrors(prevState=>{
-                return [...prevState,{field:'email',message:' field required'}]
-            })
-        }
-        if(MessageValue.trim()===""){
-            setErrors(prevState=>{
-                return [...prevState,{field:'Message',message:'field required'}]
-            })
-        }
+        if (nameValue===""){
+            name.current.style.border='1px solid red'
+        }else {name.current.style.border=''}
+        if (emailValue===""){
+            email.current.style.border='1px solid red'
+        }else{email.current.style.border=''}
+        if (MessageValue===""){
+            Message.current.style.border='1px solid red'
+        }{Message.current.style.border=''}
+        if (!AcceptAllConditionValue){
+            AcceptAllCondition.current.style.border='1px solid red'
+        }else{AcceptAllCondition.current.style.border=''}
         
 
     }
 
     const submitForm=(e)=>{
         e.preventDefault()
-        const nameValue=name.current.value
-        const emailValue=email.current.value
-        const MessageValue=Message.current.value
-        const AcceptAllConditionValue=AcceptAllCondition.current.checked 
+        validateForm()
 
         {/*Message alert*/}
-        //setIsFormSent(true)
+        setIsFormSent(true)
 
         {/*delete values*/}
-        //resetForm()
+        resetForm()
     }
 
-    const displayErrors=()=>{
-        return <>
-        <ul>
-            {errors.map((error,key)=>{
-                <li>{key}:{error.name}</li>
-            })}
-        </ul>
-        </>
-        
-        
-    }
+     
+    
 
-    return <div className={'container-fluid m-75 mx-auto my-5'}>
+    return <div className={'container my-5 d-flex justify-content-center'}>
+                <div className="w-100">
         {/*---Alert---*/}
         {isFormSent?
             <div className="alert alert-success" role="alert">
@@ -77,13 +62,6 @@ export default function FormValidation(){
             :""
         }
         <form onSubmit= {submitForm} >
-            {errors.length>0?
-            <div className="alert alert-danger" role="alert">
-                <strong>Errors</strong>
-                {displayErrors()}
-            </div>
-            :""
-            }
             <h1>Contact form</h1>
             <hr/>
             {/* Name input  */}
@@ -99,15 +77,16 @@ export default function FormValidation(){
             {/*Message input */}
             <div className="form-outline mb-4">
                 <label className="form-label" htmlFor="message">Message</label>
-                <textarea className="from-control" id="message" rows="4" ref={Message}></textarea>
+                <textarea className="form-control" id="message" rows="4"  ref={Message}></textarea>
             </div>
             {/*Checkbox*/}
             <div className="form-check d-flex mb-4">
-                <input className="form-check-input me-2" type="checkox" id="acceptAllConditions" />
-                <label className="form-check-label" htmlFor="acceptAllConditions" ref={AcceptAllCondition}>Accept all condition</label>
+                <input className="form-check-input me-2" type="checkbox" id="acceptAllConditions" ref={AcceptAllCondition} />
+                <label className="form-check-label" htmlFor="acceptAllConditions" >Accept all condition</label>
             </div>
             {/*Submit*/}
             <button type="submit" className="btn btn-primary w-100 mb-4">Submit</button>
         </form>
+        </div>
     </div>
 }
