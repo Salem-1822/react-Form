@@ -1,92 +1,120 @@
-import { useRef, useState } from "react"
+import { useRef, useState } from "react";
 
-export default function FormValidation(){
-    const name=useRef()
-    const email=useRef()
-    const Message=useRef()
-    const AcceptAllCondition=useRef()
+export default function FormValidation() {
+  const name = useRef();
+  const email = useRef();
+  const message = useRef();
+  const acceptAllCondition = useRef();
 
-    const [isFormSent, setIsFormSent]=useState(false)
+  const [isFormSent, setIsFormSent] = useState(false);
 
+  const resetForm = () => {
+    name.current.value = "";
+    email.current.value = "";
+    message.current.value = "";
+    acceptAllCondition.current.checked = false;
+  };
 
-    const resetForm=()=>{
-        name.current.value=""
-        email.current.value=""
-        Message.current.value=""
-        AcceptAllCondition.current.checked=false
+  const validateForm = () => {
+    let isValid = true;
+
+    const nameValue = name.current.value.trim();
+    const emailValue = email.current.value.trim();
+    const messageValue = message.current.value.trim();
+    const acceptValue = acceptAllCondition.current.checked;
+
+    // Helper function to set border
+    const setBorder = (ref, condition) => {
+      ref.current.style.border = condition ? "" : "1px solid red";
+    };
+
+    setBorder(name, nameValue !== "");
+    setBorder(email, emailValue !== "");
+    setBorder(message, messageValue !== "");
+    setBorder(acceptAllCondition, acceptValue);
+
+    if (!nameValue || !emailValue || !messageValue || !acceptValue) {
+      isValid = false;
     }
 
-    const validateForm =()=>{
-        const nameValue=name.current.value
-        const emailValue=email.current.value
-        const MessageValue=Message.current.value
-        const AcceptAllConditionValue=AcceptAllCondition.current.checked 
+    return isValid;
+  };
 
-        if (nameValue===""){
-            name.current.style.border='1px solid red'
-        }else {name.current.style.border=''}
-        if (emailValue===""){
-            email.current.style.border='1px solid red'
-        }else{email.current.style.border=''}
-        if (MessageValue===""){
-            Message.current.style.border='1px solid red'
-        }{Message.current.style.border=''}
-        if (!AcceptAllConditionValue){
-            AcceptAllCondition.current.style.border='1px solid red'
-        }else{AcceptAllCondition.current.style.border=''}
-        
+  const submitForm = (e) => {
+    e.preventDefault();
+    const phoneNumber = "212626636802"; // ton numéro
+    const messageText = `Name: ${name.current.value}%0AEmail: ${email.current.value}%0AMessage: ${message.current.value}`;
+    window.open(`https://wa.me/${phoneNumber}?text=${messageText}`, "_blank");
 
+    if (validateForm()) {
+      setIsFormSent(true);
+      resetForm();
+      // Hide alert after 3 seconds
+      setTimeout(() => setIsFormSent(false), 3000);
     }
+  };
 
-    const submitForm=(e)=>{
-        e.preventDefault()
-        validateForm()
-
-        {/*Message alert*/}
-        setIsFormSent(true)
-
-        {/*delete values*/}
-        resetForm()
-    }
-
-     
-    
-
-    return <div className={'container my-5 d-flex justify-content-center'}>
-                <div className="w-100">
+  return (
+    <div className="container my-5 d-flex justify-content-center">
+      <div className="w-100" style={{ maxWidth: "500px" }}>
         {/*---Alert---*/}
-        {isFormSent?
-            <div className="alert alert-success" role="alert">
-                <strong>success</strong> Message sent successfully !! 
-            </div>
-            :""
-        }
-        <form onSubmit= {submitForm} >
-            <h1>Contact form</h1>
-            <hr/>
-            {/* Name input  */}
-            <div className="form-outline mb-4">
-                <label className="form-label" htmlFor="name">Name</label>
-                <input type="text" id="name" className="form-control" ref={name} />
-            </div>
-            {/*Email input */}
-            <div className="form-outline mb-4">
-                <label className="form-label" htmlFor="email">Email</label>
-                <input type="email" id="email" className="form-control" ref={email} />
-            </div>
-            {/*Message input */}
-            <div className="form-outline mb-4">
-                <label className="form-label" htmlFor="message">Message</label>
-                <textarea className="form-control" id="message" rows="4"  ref={Message}></textarea>
-            </div>
-            {/*Checkbox*/}
-            <div className="form-check d-flex mb-4">
-                <input className="form-check-input me-2" type="checkbox" id="acceptAllConditions" ref={AcceptAllCondition} />
-                <label className="form-check-label" htmlFor="acceptAllConditions" >Accept all condition</label>
-            </div>
-            {/*Submit*/}
-            <button type="submit" className="btn btn-primary w-100 mb-4">Submit</button>
+        {isFormSent && (
+          <div className="alert alert-success" role="alert">
+            <strong>Success!</strong> Message sent successfully.
+          </div>
+        )}
+
+        <form onSubmit={submitForm}>
+          <h1>Contact Form</h1>
+          <hr />
+          {/* Name input  */}
+          <div className="form-outline mb-4">
+            <label className="form-label" htmlFor="name">
+              Name
+            </label>
+            <input type="text" id="name" className="form-control" ref={name} />
+          </div>
+
+          {/* Email input */}
+          <div className="form-outline mb-4">
+            <label className="form-label" htmlFor="email">
+              Email
+            </label>
+            <input type="email" id="email" className="form-control" ref={email} />
+          </div>
+
+          {/* Message input */}
+          <div className="form-outline mb-4">
+            <label className="form-label" htmlFor="message">
+              Message
+            </label>
+            <textarea
+              className="form-control"
+              id="message"
+              rows="4"
+              ref={message}
+            ></textarea>
+          </div>
+
+          {/* Checkbox */}
+          <div className="form-check d-flex mb-4 align-items-center">
+            <input
+              className="form-check-input me-2"
+              type="checkbox"
+              id="acceptAllConditions"
+              ref={acceptAllCondition}
+            />
+            <label className="form-check-label" htmlFor="acceptAllConditions">
+              Accept all conditions
+            </label>
+          </div>
+
+          {/* Submit */}
+          <button type="submit" className="btn btn-primary w-100 mb-4">
+            Submit
+          </button>
         </form>
-        </div>
+      </div>
     </div>
+  );
 }
