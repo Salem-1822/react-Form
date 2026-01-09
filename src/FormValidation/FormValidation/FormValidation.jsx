@@ -23,17 +23,29 @@ export default function FormValidation() {
     const messageValue = message.current.value.trim();
     const acceptValue = acceptAllCondition.current.checked;
 
-    // Helper function to set border
+    // regex ديال الإيميل
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // function باش نلوّنو border
     const setBorder = (ref, condition) => {
       ref.current.style.border = condition ? "" : "1px solid red";
     };
 
     setBorder(name, nameValue !== "");
-    setBorder(email, emailValue !== "");
+    setBorder(email, emailRegex.test(emailValue));
     setBorder(message, messageValue !== "");
-    setBorder(acceptAllCondition, acceptValue);
 
-    if (!nameValue || !emailValue || !messageValue || !acceptValue) {
+    // checkbox (bootstrap ما كيبانش فيه border مزيان ولكن نخليه)
+    acceptAllCondition.current.style.outline = acceptValue
+      ? ""
+      : "2px solid red";
+
+    if (
+      !nameValue ||
+      !emailRegex.test(emailValue) ||
+      !messageValue ||
+      !acceptValue
+    ) {
       isValid = false;
     }
 
@@ -42,24 +54,34 @@ export default function FormValidation() {
 
   const submitForm = (e) => {
     e.preventDefault();
-    const phoneNumber = "212626636802"; // ton numéro
-    const messageText = `Name: ${name.current.value}%0AEmail: ${email.current.value}%0AMessage: ${message.current.value}`;
-    window.open(`https://wa.me/${phoneNumber}?text=${messageText}`, "_blank");
 
-    if (validateForm()) {
-      setIsFormSent(true);
-      resetForm();
-      // Hide alert after 3 seconds
-      setTimeout(() => setIsFormSent(false), 3000);
-    }
+    // verification
+    if (!validateForm()) return;
+
+    const phoneNumber = "212626636802";
+
+    const messageText = encodeURIComponent(
+      `Name: ${name.current.value}
+Email: ${email.current.value}
+Message: ${message.current.value}`
+    );
+
+    window.open(
+      `https://wa.me/${phoneNumber}?text=${messageText}`,
+      "_blank"
+    );
+
+    setIsFormSent(true);
+    resetForm();
+
+    setTimeout(() => setIsFormSent(false), 3000);
   };
 
   return (
     <div className="container my-5 d-flex justify-content-center">
       <div className="w-100" style={{ maxWidth: "500px" }}>
-        {/*---Alert---*/}
         {isFormSent && (
-          <div className="alert alert-success" role="alert">
+          <div className="alert alert-success">
             <strong>Success!</strong> Message sent successfully.
           </div>
         )}
@@ -67,52 +89,34 @@ export default function FormValidation() {
         <form onSubmit={submitForm}>
           <h1>Contact Form</h1>
           <hr />
-          {/* Name input  */}
-          <div className="form-outline mb-4">
-            <label className="form-label" htmlFor="name">
-              Name
-            </label>
-            <input type="text" id="name" className="form-control" ref={name} />
+
+          <div className="mb-4">
+            <label className="form-label">Name</label>
+            <input type="text" className="form-control" ref={name} />
           </div>
 
-          {/* Email input */}
-          <div className="form-outline mb-4">
-            <label className="form-label" htmlFor="email">
-              Email
-            </label>
-            <input type="email" id="email" className="form-control" ref={email} />
+          <div className="mb-4">
+            <label className="form-label">Email</label>
+            <input type="email" className="form-control" ref={email} />
           </div>
 
-          {/* Message input */}
-          <div className="form-outline mb-4">
-            <label className="form-label" htmlFor="message">
-              Message
-            </label>
-            <textarea
-              className="form-control"
-              id="message"
-              rows="4"
-              ref={message}
-            ></textarea>
+          <div className="mb-4">
+            <label className="form-label">Message</label>
+            <textarea className="form-control" rows="4" ref={message}></textarea>
           </div>
 
-          {/* Checkbox */}
-          <div className="form-check d-flex mb-4 align-items-center">
+          <div className="form-check d-flex align-items-center mb-4">
             <input
-              className="form-check-input me-2"
               type="checkbox"
-              id="acceptAllConditions"
+              className="form-check-input me-2"
               ref={acceptAllCondition}
             />
-            <label className="form-check-label" htmlFor="acceptAllConditions">
+            <label className="form-check-label">
               Accept all conditions
             </label>
           </div>
 
-          {/* Submit */}
-          <button type="submit" className="btn btn-primary w-100 mb-4">
-            Submit
-          </button>
+          <button className="btn btn-primary w-100">Submit</button>
         </form>
       </div>
     </div>
