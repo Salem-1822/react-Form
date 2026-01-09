@@ -1,16 +1,15 @@
 {
   "files": {
-    "main.css": "/react-Form/static/css/main.d6667ee0.css",
-    "main.js": "/react-Form/static/js/main.ce71459c.js",
+    "main.css": "/react-Form/static/css/main.a9a44919.css",
+    "main.js": "/react-Form/static/js/main.6579a380.js",
     "static/js/453.2c4d6784.chunk.js": "/react-Form/static/js/453.2c4d6784.chunk.js",
-    "static/media/logo.svg": "/react-Form/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
     "index.html": "/react-Form/index.html",
-    "main.d6667ee0.css.map": "/react-Form/static/css/main.d6667ee0.css.map",
-    "main.ce71459c.js.map": "/react-Form/static/js/main.ce71459c.js.map",
+    "main.a9a44919.css.map": "/react-Form/static/css/main.a9a44919.css.map",
+    "main.6579a380.js.map": "/react-Form/static/js/main.6579a380.js.map",
     "453.2c4d6784.chunk.js.map": "/react-Form/static/js/453.2c4d6784.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d6667ee0.css",
-    "static/js/main.ce71459c.js"
+    "static/css/main.a9a44919.css",
+    "static/js/main.6579a380.js"
   ]
 }
